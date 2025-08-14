@@ -1,0 +1,12 @@
+# This folder contains shorter frequency calculations
+# Epoch is 30 run 07/24/24
+Copy over trained models: the model (h5) itself and scaler files are needed!!!
+
+Use predictor file
+   1. python predict_7.py --file_path cc_junk_2 --model_filename tddft_new_model.h5 --scaler_filename tddft_new_scaler.joblib --output_filename predictions.csv
+Use converter file and change name of file inside
+   2.  emacs -nw convert.py
+Run converter -> adds time to predicted data
+   3.  python convert.py
+Plot data
+   4.  python plot_5.py --file_path updated_predictions.csv --x_col time --y_cols predicted_gap,tddft_gap --plot_type line --title "Time vs Gap" --xlabel "Time [au]" --ylabel "GAP"
